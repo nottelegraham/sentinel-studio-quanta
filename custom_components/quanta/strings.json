@@ -56,7 +56,7 @@
         },
         "levels": {
           "name": "Levels",
-          "description": "Percent per group, by group name ({\"My Reef: Blue\": 40}) or as a list in group order. Groups left out stay where they are."
+          "description": "Percent per group, keyed by group name (see the example) or as a list in group order. Groups left out stay where they are."
         },
         "minutes": {
           "name": "Hold",
@@ -126,7 +126,7 @@
         },
         "points": {
           "name": "Points",
-          "description": "List of {time: \"HH:MM\", level: percent}."
+          "description": "List of points, each with a time (HH:MM) and a level in percent (see the example)."
         }
       }
     },
