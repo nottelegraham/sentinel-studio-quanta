@@ -1,0 +1,430 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a Quanta Controller",
+        "description": "Enter the controller's address: its name with .local (for example quanta3.local) or its IP address. Both are on the controller's Settings page under Wi-Fi.",
+        "data": {
+          "host": "Address"
+        }
+      },
+      "reconfigure": {
+        "title": "Change the controller's address",
+        "data": {
+          "host": "Address"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No Quanta Controller answered at that address. Check the address and that the controller is on your network."
+    },
+    "abort": {
+      "already_configured": "This controller is already added. Its address was updated.",
+      "reconfigure_successful": "Address updated.",
+      "wrong_controller": "A different controller answered at that address."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "mode": {
+        "state": {
+          "schedule": "Schedule",
+          "manual": "Manual",
+          "picture": "Picture mode"
+        }
+      },
+      "channel_status": {
+        "state": {
+          "ok": "Connected",
+          "no_load": "No light detected",
+          "short": "Cable short",
+          "unknown": "Checked at 10–90%",
+          "unmonitored": "Not monitored",
+          "idle": "Not in use"
+        }
+      }
+    }
+  },
+  "services": {
+    "set_levels": {
+      "name": "Set levels (manual)",
+      "description": "Holds groups at levels you choose for 30 minutes or 1 hour, then the controller goes back to its schedule.",
+      "fields": {
+        "entry_id": {
+          "name": "Controller",
+          "description": "Config entry ID. Needed only when more than one controller is set up."
+        },
+        "levels": {
+          "name": "Levels",
+          "description": "Percent per group, by group name ({\"My Reef: Blue\": 40}) or as a list in group order. Groups left out stay where they are."
+        },
+        "minutes": {
+          "name": "Hold",
+          "description": "30 or 60 minutes. Defaults to the Manual hold setting."
+        }
+      }
+    },
+    "picture_mode": {
+      "name": "Picture mode",
+      "description": "Runs a picture preset for its set time, then the schedule resumes.",
+      "fields": {
+        "entry_id": {
+          "name": "Controller",
+          "description": "Config entry ID. Needed only when more than one controller is set up."
+        },
+        "picture": {
+          "name": "Picture",
+          "description": "Name, or number in the list starting at 1."
+        }
+      }
+    },
+    "resume_schedule": {
+      "name": "Resume schedule",
+      "description": "Ends manual or picture mode now.",
+      "fields": {
+        "entry_id": {
+          "name": "Controller",
+          "description": "Config entry ID. Needed only when more than one controller is set up."
+        }
+      }
+    },
+    "identify": {
+      "name": "Flash light",
+      "description": "Flashes the light on one connector (1-4) for 6 seconds.",
+      "fields": {
+        "entry_id": {
+          "name": "Controller",
+          "description": "Config entry ID. Needed only when more than one controller is set up."
+        },
+        "output": {
+          "name": "Connector",
+          "description": "Connector 1 to 4."
+        }
+      }
+    },
+    "sync_clock": {
+      "name": "Set clock from Home Assistant",
+      "description": "Sends Home Assistant's time to the controller.",
+      "fields": {
+        "entry_id": {
+          "name": "Controller",
+          "description": "Config entry ID. Needed only when more than one controller is set up."
+        }
+      }
+    },
+    "set_schedule": {
+      "name": "Set schedule curve",
+      "description": "Replaces one group's curve. Up to 16 points; the curve wraps through midnight.",
+      "fields": {
+        "entry_id": {
+          "name": "Controller",
+          "description": "Config entry ID. Needed only when more than one controller is set up."
+        },
+        "group": {
+          "name": "Group",
+          "description": "Name, or number starting at 1."
+        },
+        "points": {
+          "name": "Points",
+          "description": "List of {time: \"HH:MM\", level: percent}."
+        }
+      }
+    },
+    "set_acclimation": {
+      "name": "Set acclimation",
+      "description": "Starts dimmer and climbs to the full schedule over a number of days.",
+      "fields": {
+        "entry_id": {
+          "name": "Controller",
+          "description": "Config entry ID. Needed only when more than one controller is set up."
+        },
+        "enabled": {
+          "name": "On",
+          "description": "Turn acclimation on or off."
+        },
+        "start_percent": {
+          "name": "Start at",
+          "description": "Percent of the schedule on day one."
+        },
+        "days": {
+          "name": "Over days",
+          "description": "Days to reach the full schedule."
+        },
+        "start": {
+          "name": "From",
+          "description": "When the climb starts."
+        },
+        "restart": {
+          "name": "Restart now",
+          "description": "Start the climb again from today."
+        }
+      }
+    },
+    "save_picture": {
+      "name": "Save picture preset",
+      "description": "Changes a picture preset, or adds one when the name is new.",
+      "fields": {
+        "entry_id": {
+          "name": "Controller",
+          "description": "Config entry ID. Needed only when more than one controller is set up."
+        },
+        "picture": {
+          "name": "Picture",
+          "description": "Name or number of the preset to change. Leave out to add a new one."
+        },
+        "name": {
+          "name": "Name",
+          "description": "New name."
+        },
+        "minutes": {
+          "name": "Runs for",
+          "description": "30 or 60 minutes."
+        },
+        "levels": {
+          "name": "Levels",
+          "description": "Percent per group, by name or as a list in group order."
+        }
+      }
+    },
+    "delete_picture": {
+      "name": "Delete picture preset",
+      "description": "Removes a picture preset.",
+      "fields": {
+        "entry_id": {
+          "name": "Controller",
+          "description": "Config entry ID. Needed only when more than one controller is set up."
+        },
+        "picture": {
+          "name": "Picture",
+          "description": "Name or number."
+        }
+      }
+    },
+    "set_group": {
+      "name": "Rename or recolour group",
+      "description": "Changes a group's name or colour.",
+      "fields": {
+        "entry_id": {
+          "name": "Controller",
+          "description": "Config entry ID. Needed only when more than one controller is set up."
+        },
+        "group": {
+          "name": "Group",
+          "description": "Name or number."
+        },
+        "name": {
+          "name": "Name",
+          "description": "New name."
+        },
+        "color": {
+          "name": "Colour",
+          "description": "0 to 11, the controller's palette."
+        }
+      }
+    },
+    "set_output": {
+      "name": "Set up connector",
+      "description": "What's plugged into a connector and which schedules its colours use.",
+      "fields": {
+        "entry_id": {
+          "name": "Controller",
+          "description": "Config entry ID. Needed only when more than one controller is set up."
+        },
+        "output": {
+          "name": "Connector",
+          "description": "Connector 1 to 4."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Light name."
+        },
+        "product": {
+          "name": "What's plugged in",
+          "description": "Product."
+        },
+        "lights": {
+          "name": "Lights on this connector",
+          "description": "Daisy-chained lights on this connector, 1 to 8."
+        },
+        "helix_length": {
+          "name": "Helix length",
+          "description": "0 to 4, the controller's length list."
+        },
+        "tip_group": {
+          "name": "First channel follows",
+          "description": "Blue on an Altair; the only channel on an Atlas or Helix; Channel 1 on 3rd-party gear. Group name or number; none to switch it off."
+        },
+        "ring_group": {
+          "name": "Second channel follows",
+          "description": "White on an Altair; Channel 2 on 3rd-party gear. Group name or number; none to switch it off."
+        },
+        "tip_max": {
+          "name": "First channel max",
+          "description": "Percent."
+        },
+        "ring_max": {
+          "name": "Second channel max",
+          "description": "Percent."
+        },
+        "tip_calibration": {
+          "name": "First channel calibration",
+          "description": "80 to 120 percent."
+        },
+        "ring_calibration": {
+          "name": "Second channel calibration",
+          "description": "80 to 120 percent."
+        },
+        "tip_watts": {
+          "name": "First channel watts",
+          "description": "3rd-party equipment only."
+        },
+        "ring_watts": {
+          "name": "Second channel watts",
+          "description": "3rd-party equipment only."
+        }
+      }
+    },
+    "save_config": {
+      "name": "Save all settings",
+      "description": "Sends a whole settings set, as the controller's own Save does. Used by the Sentinel Studio card.",
+      "fields": {
+        "entry_id": {
+          "name": "Controller",
+          "description": "Config entry ID. Needed only when more than one controller is set up."
+        },
+        "config": {
+          "name": "Settings",
+          "description": "The full settings object from /api/config."
+        },
+        "base_gen": {
+          "name": "Based on",
+          "description": "Settings generation the change was made from. Refused if the controller has saved since."
+        }
+      }
+    },
+    "firmware": {
+      "name": "Firmware",
+      "description": "Check for or install firmware, or change the update server or automatic installs.",
+      "fields": {
+        "entry_id": {
+          "name": "Controller",
+          "description": "Config entry ID. Needed only when more than one controller is set up."
+        },
+        "action": {
+          "name": "Action",
+          "description": "check or install."
+        },
+        "server_url": {
+          "name": "Update server",
+          "description": "The quanta folder URL."
+        },
+        "auto": {
+          "name": "Install automatically",
+          "description": "On or off."
+        }
+      }
+    },
+    "set_wifi": {
+      "name": "Join Wi-Fi network",
+      "description": "The controller restarts to join. If it can't, Home Assistant loses it until it is back on your network.",
+      "fields": {
+        "entry_id": {
+          "name": "Controller",
+          "description": "Config entry ID. Needed only when more than one controller is set up."
+        },
+        "ssid": {
+          "name": "Network name",
+          "description": "SSID."
+        },
+        "password": {
+          "name": "Password",
+          "description": "Wi-Fi password."
+        }
+      }
+    },
+    "factory_reset": {
+      "name": "Erase all settings",
+      "description": "Erases schedules, lights and pictures on the controller.",
+      "fields": {
+        "entry_id": {
+          "name": "Controller",
+          "description": "Config entry ID. Needed only when more than one controller is set up."
+        },
+        "confirm": {
+          "name": "Confirm",
+          "description": "Must be on."
+        }
+      }
+    },
+    "backup": {
+      "name": "Back up settings",
+      "description": "Saves the controller's settings to /config/quanta/backups and returns them.",
+      "fields": {
+        "entry_id": {
+          "name": "Controller",
+          "description": "Config entry ID. Needed only when more than one controller is set up."
+        }
+      }
+    },
+    "restore": {
+      "name": "Restore settings",
+      "description": "Sends a backup file to the controller.",
+      "fields": {
+        "entry_id": {
+          "name": "Controller",
+          "description": "Config entry ID. Needed only when more than one controller is set up."
+        },
+        "file": {
+          "name": "File",
+          "description": "File name in /config/quanta/backups, or a full path in an allowed folder."
+        }
+      }
+    },
+    "seasonal_configure": {
+      "name": "Seasonal settings",
+      "description": "Seasons: Home Assistant rewrites the schedule at 12:05 AM each day from the longest-day schedule and the seasonal table.",
+      "fields": {
+        "entry_id": {
+          "name": "Controller",
+          "description": "Config entry ID. Needed only when more than one controller is set up."
+        },
+        "enabled": {
+          "name": "On",
+          "description": "Turning on saves the controller's current schedule as the longest day, then sends today's schedule."
+        },
+        "table": {
+          "name": "Table",
+          "description": "Each row is a date (MM-DD), a brightness percent and a duration percent. Days between rows are interpolated."
+        },
+        "midday": {
+          "name": "Midday",
+          "description": "HH:MM that points move toward as days shorten."
+        },
+        "modes": {
+          "name": "Group modes",
+          "description": "Per group name: both (time and brightness), time (time only) or fixed."
+        }
+      }
+    },
+    "seasonal_capture_base": {
+      "name": "Use current schedule as longest day",
+      "description": "Replaces the saved longest-day schedule with what the controller runs now.",
+      "fields": {
+        "entry_id": {
+          "name": "Controller",
+          "description": "Config entry ID. Needed only when more than one controller is set up."
+        }
+      }
+    },
+    "seasonal_apply": {
+      "name": "Apply today's seasonal schedule",
+      "description": "Sends today's seasonal curves to the controller now.",
+      "fields": {
+        "entry_id": {
+          "name": "Controller",
+          "description": "Config entry ID. Needed only when more than one controller is set up."
+        }
+      }
+    }
+  }
+}

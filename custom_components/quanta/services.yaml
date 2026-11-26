@@ -1,0 +1,113 @@
+set_levels:
+  fields:
+    entry_id: {example: "01J..."}
+    levels:
+      required: true
+      example: '{"My Reef: Blue": 40, "My Reef: White": 10}'
+      selector: {object: {}}
+    minutes:
+      selector: {select: {options: ["30", "60"]}}
+picture_mode:
+  fields:
+    entry_id: {example: "01J..."}
+    picture: {required: true, example: "Coral Glow", selector: {text: {}}}
+resume_schedule:
+  fields:
+    entry_id: {example: "01J..."}
+identify:
+  fields:
+    entry_id: {example: "01J..."}
+    output: {required: true, example: 1, selector: {number: {min: 1, max: 4}}}
+sync_clock:
+  fields:
+    entry_id: {example: "01J..."}
+set_schedule:
+  fields:
+    entry_id: {example: "01J..."}
+    group: {required: true, example: "My Reef: Blue", selector: {text: {}}}
+    points:
+      required: true
+      example: '[{"time": "09:00", "level": 0}, {"time": "11:00", "level": 60}, {"time": "19:00", "level": 60}, {"time": "21:00", "level": 0}]'
+      selector: {object: {}}
+set_acclimation:
+  fields:
+    entry_id: {example: "01J..."}
+    enabled: {selector: {boolean: {}}}
+    start_percent: {example: 75, selector: {number: {min: 10, max: 100, unit_of_measurement: "%"}}}
+    days: {example: 30, selector: {number: {min: 1, max: 120, unit_of_measurement: d}}}
+    start: {selector: {datetime: {}}}
+    restart: {selector: {boolean: {}}}
+save_picture:
+  fields:
+    entry_id: {example: "01J..."}
+    picture: {example: "Coral Glow", selector: {text: {}}}
+    name: {example: "Coral Glow", selector: {text: {}}}
+    minutes: {selector: {select: {options: ["30", "60"]}}}
+    levels: {example: '{"My Reef: Blue": 100, "My Reef: White": 15}', selector: {object: {}}}
+delete_picture:
+  fields:
+    entry_id: {example: "01J..."}
+    picture: {required: true, example: "Vibrant Fish", selector: {text: {}}}
+set_group:
+  fields:
+    entry_id: {example: "01J..."}
+    group: {required: true, example: 1, selector: {text: {}}}
+    name: {example: "My Reef: Blue", selector: {text: {}}}
+    color: {example: 0, selector: {number: {min: 0, max: 11}}}
+set_output:
+  fields:
+    entry_id: {example: "01J..."}
+    output: {required: true, example: 3, selector: {number: {min: 1, max: 4}}}
+    name: {example: "Sump Atlas", selector: {text: {}}}
+    product:
+      selector: {select: {options: [none, altair_210, altair_100, atlas, helix_ts, helix_rcd, helix_mb, other]}}
+    lights: {example: 1, selector: {number: {min: 1, max: 8}}}
+    helix_length: {example: 0, selector: {number: {min: 0, max: 4}}}
+    tip_group: {example: "My Reef: Blue", selector: {text: {}}}
+    ring_group: {example: "My Reef: White", selector: {text: {}}}
+    tip_max: {selector: {number: {min: 0, max: 100, unit_of_measurement: "%"}}}
+    ring_max: {selector: {number: {min: 0, max: 100, unit_of_measurement: "%"}}}
+    tip_calibration: {selector: {number: {min: 80, max: 120, unit_of_measurement: "%"}}}
+    ring_calibration: {selector: {number: {min: 80, max: 120, unit_of_measurement: "%"}}}
+    tip_watts: {selector: {number: {min: 0, max: 1000, unit_of_measurement: W}}}
+    ring_watts: {selector: {number: {min: 0, max: 1000, unit_of_measurement: W}}}
+save_config:
+  fields:
+    entry_id: {example: "01J..."}
+    config: {required: true, selector: {object: {}}}
+    base_gen: {example: 16, selector: {number: {min: 0, max: 1000000000, mode: box}}}
+firmware:
+  fields:
+    entry_id: {example: "01J..."}
+    action: {selector: {select: {options: [check, install]}}}
+    server_url: {example: "https://quantalights.web.app/quanta/device/quanta3/", selector: {text: {}}}
+    auto: {selector: {boolean: {}}}
+set_wifi:
+  fields:
+    entry_id: {example: "01J..."}
+    ssid: {required: true, selector: {text: {}}}
+    password: {required: true, selector: {text: {type: password}}}
+factory_reset:
+  fields:
+    entry_id: {example: "01J..."}
+    confirm: {required: true, selector: {boolean: {}}}
+seasonal_configure:
+  fields:
+    entry_id: {example: "01J..."}
+    enabled: {selector: {boolean: {}}}
+    table: {example: '[["06-21", 100, 100], ["12-20", 66, 78]]', selector: {object: {}}}
+    midday: {example: "15:50", selector: {text: {}}}
+    modes: {example: '{"My Reef: Blue": "both"}', selector: {object: {}}}
+seasonal_capture_base:
+  fields:
+    entry_id: {example: "01J..."}
+seasonal_apply:
+  fields:
+    entry_id: {example: "01J..."}
+backup:
+  fields:
+    entry_id: {example: "01J..."}
+restore:
+  fields:
+    entry_id: {example: "01J..."}
+    file: {required: true, example: "quanta3-20261124-153000.json", selector: {text: {}}}
