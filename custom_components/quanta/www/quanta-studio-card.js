@@ -1,5 +1,5 @@
 /* Sentinel Studio for Quanta: Home Assistant card. Pairs with the "quanta" integration. */
-const CARD_VERSION = '0.3.9';
+const CARD_VERSION = '0.3.10';
 // Icon "sentinel-studio:quanta" (Quanta's Q, used with permission) for dashboards, buttons and
 // the sidebar. Shared "sentinel-studio" icon set: other Sentinel Studio integrations add to
 // window.__sentinelStudioIcons. The glowing tile version is served at /quanta_static/quanta-icon.png.

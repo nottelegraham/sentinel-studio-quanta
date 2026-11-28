@@ -1,6 +1,6 @@
 """Constants for Sentinel Studio for Quanta."""
 DOMAIN = "quanta"
-CARD_VERSION = "0.3.7"
+CARD_VERSION = "0.3.10"
 STATIC_URL = "/quanta_static"
 CARD_FILE = "quanta-studio-card.js"
 
