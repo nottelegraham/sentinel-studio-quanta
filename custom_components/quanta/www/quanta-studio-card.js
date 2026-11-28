@@ -1,5 +1,5 @@
 /* Sentinel Studio for Quanta: Home Assistant card. Pairs with the "quanta" integration. */
-const CARD_VERSION = '0.3.7';
+const CARD_VERSION = '0.3.9';
 // Icon "sentinel-studio:quanta" (Quanta's Q, used with permission) for dashboards, buttons and
 // the sidebar. Shared "sentinel-studio" icon set: other Sentinel Studio integrations add to
 // window.__sentinelStudioIcons. The glowing tile version is served at /quanta_static/quanta-icon.png.
@@ -409,7 +409,7 @@ table.t .r{text-align:right}
   .log li{grid-template-columns:1fr;gap:0} .nar{display:none} .narshow{display:block} .kpis{gap:6px} .kpi{padding:7px 8px} .kpi b{font-size:17px} .side{grid-template-columns:repeat(3,minmax(0,1fr))} .tab{padding:8px 10px 9px;font-size:13.5px} .stat .v{font-size:26px}}
 `;
 
-const TABS = [['now', 'Now'], ['schedule', 'Schedule'], ['seasons', 'Seasons'], ['outputs', 'Lights'], ['pictures', 'Pictures'], ['health', 'Health'], ['settings', 'Settings'], ['setup', 'Setup Wizard']];
+const TABS = [['now', 'Now'], ['schedule', 'Schedule'], ['seasons', 'Seasons'], ['outputs', 'Lights'], ['health', 'Health'], ['settings', 'Settings'], ['setup', 'Setup Wizard']];
 
 const MARKUP = `
 <ha-card><div class="wrap" id="wrap">
@@ -428,7 +428,6 @@ const MARKUP = `
   <div class="panel" id="p-schedule" hidden></div>
   <div class="panel" id="p-seasons" hidden></div>
   <div class="panel" id="p-outputs" hidden></div>
-  <div class="panel" id="p-pictures" hidden></div>
   <div class="panel" id="p-health" hidden></div>
   <div class="panel" id="p-settings" hidden></div>
   <div class="panel" id="p-setup" hidden></div>
@@ -617,7 +616,7 @@ function createStudio(root, api) {
         ${ovr || `<p class="note" style="margin:0 0 2px">Move a slider to take over for ${S.data.manual_minutes > 30 ? '1 hour' : '30 minutes'}.</p>`}
         ${manualHtml}
         <div class="chips">Hold <button class="chip${S.data.manual_minutes <= 30 ? ' on' : ''}" data-hold="30">30 min</button><button class="chip${S.data.manual_minutes > 30 ? ' on' : ''}" data-hold="60">1 hour</button></div>
-        <div class="picrowc"><span class="muted">Pictures</span>${photos.map((P, i) => `<button class="chip${s.mode === 'photo' && s.photo === i ? ' on' : ''}" data-photo="${i}" title="${esc(P.lvl.map((v, g) => C.groups[g] ? `${C.groups[g].name} ${pct(v)}` : '').filter(Boolean).join(' · '))}">${esc(P.name)}</button>`).join('') || '<span class="faint">none yet</span>'}<button class="linkbtn" data-goto="pictures">Edit</button></div>
+        <div class="picrowc"><span class="muted">Pictures</span>${photos.map((P, i) => `<button class="chip${s.mode === 'photo' && s.photo === i ? ' on' : ''}" data-photo="${i}" title="${esc(P.lvl.map((v, g) => C.groups[g] ? `${C.groups[g].name} ${pct(v)}` : '').filter(Boolean).join(' · '))}">${esc(P.name)}</button>`).join('') || '<span class="faint">none yet</span>'}<button class="linkbtn" data-pic-cur ${photos.length >= MAX_PHOTOS ? 'disabled' : ''}>Save current levels</button><button class="linkbtn" data-goto="settings">Edit</button></div>
       </section></div>`;
     const wide = p.clientWidth > 860, box = p.querySelector('.nchart');
     let h;
@@ -793,22 +792,6 @@ function createStudio(root, api) {
       ${sides.length ? '<p class="note">Max % caps this colour. Calibration % trims the dimming signal so two lights of the same model match.</p>' : ''}</section>`;
   }
 
-  /* ---------- PICTURES ---------- */
-  function renderPictures() {
-    const p = $('p-pictures'), c = S.D, s = st(), photos = c.photos || [];
-    p.innerHTML = `<section class="box"><div class="hd"><h2>Picture presets</h2><div class="r">
-        <button class="btn sm" data-pic-cur ${photos.length >= MAX_PHOTOS ? 'disabled' : ''}>Save current levels</button>
-        <button class="btn sm" data-pic-add ${photos.length >= MAX_PHOTOS ? 'disabled' : ''}>+ New picture</button></div></div>
-      <p class="note" style="margin-top:0">Sets the lights for photos for 30 minutes or 1 hour, then goes back to the schedule by itself. Up to ${MAX_PHOTOS}.</p></section>
-      <div class="picedit">${photos.map((P, i) => `<div class="picrow"><div class="hd">
-          <input class="inp" style="max-width:240px;font-weight:600" value="${esc(P.name)}" maxlength="24" data-pic="${i}" data-k="name" aria-label="Picture name">
-          <div class="seg"><button data-pic="${i}" data-min="30" class="${P.minutes > 30 ? '' : 'on'}">30 min</button><button data-pic="${i}" data-min="60" class="${P.minutes > 30 ? 'on' : ''}">1 hour</button></div>
-          <div class="r"><button class="btn sm pri" data-photo="${i}" ${dirty() ? 'title="Runs the version on the controller"' : ''}>${s.mode === 'photo' && s.photo === i ? 'Running' : 'Run'}</button><button class="x" data-pic-del="${i}" title="Delete">×</button></div></div>
-          ${c.groups.map((G, g) => `<div class="sl"><label title="${esc(G.name)}"><i class="sw" style="background:${GCOL[G.color % 12]}"></i><span>${esc(dispName(c, G))}</span></label>
-            <input type="range" min="0" max="100" value="${Math.round((P.lvl[g] || 0) / 10)}" data-pic="${i}" data-g="${g}"><span class="val num">${Math.round((P.lvl[g] || 0) / 10)}%</span></div>`).join('')}
-        </div>`).join('') || '<div class="box muted">No pictures yet.</div>'}</div>`;
-  }
-
   /* ---------- HEALTH ---------- */
   function renderHealth() {
     const p = $('p-health'), s = st(), sys = s.sys || {}, t = s.time || {}, C = S.C, d = S.data;
@@ -843,6 +826,7 @@ function createStudio(root, api) {
   /* ---------- SETTINGS ---------- */
   function renderSettings() {
     const p = $('p-settings'), c = S.D, s = st(), sys = s.sys || {}, o = s.ota || {}, tzs = S.data.timezones || {};
+    const photos = c.photos || [];
     const tzOpts = Object.entries(tzs).map(([k, l]) => `<option value="${esc(k)}"${k === c.tz ? ' selected' : ''}>${esc(l)}</option>`).join('') + (tzs[c.tz] ? '' : `<option value="${esc(c.tz)}" selected>${esc(c.tz)}</option>`);
     const haTz = S.data.ha_tz || Intl.DateTimeFormat().resolvedOptions().timeZone, want = IANA_TZ[haTz];
     const fwState = o.busy ? `${esc(o.phase || 'Updating')} ${o.percent || 0}%` : o.result === 'available' ? `Version ${esc(o.latest)} is available.` : o.result === 'up_to_date' ? 'Up to date.' : o.message ? esc(o.message) : o.checkedAt ? `Checked ${ago(nowEpoch() - o.checkedAt)}.` : 'Not checked yet.';
@@ -857,6 +841,17 @@ function createStudio(root, api) {
           ${rangeRow('Fade when changing modes', 'fadeSec', 0, 30, 1, v => `${v} s`)}
           ${rangeRow('Lowest dim level', 'floor', 0, 40, 1, v => `${v}%`)}
           <p class="note">Some drivers flicker when dimmed very low. Anything between 0 and the lowest dim level is raised to it; 0% is still off.</p></section>
+        <section class="box"><div class="hd"><h2>Picture presets</h2><div class="r">
+            <button class="btn sm" data-pic-cur ${photos.length >= MAX_PHOTOS ? 'disabled' : ''}>Save current levels</button>
+            <button class="btn sm" data-pic-add ${photos.length >= MAX_PHOTOS ? 'disabled' : ''}>+ New picture</button></div></div>
+          <p class="note" style="margin-top:0">Sets the lights for photos for 30 minutes or 1 hour, then goes back to the schedule by itself. Up to ${MAX_PHOTOS}. Run them from the Now tab.</p>
+          <div class="picedit" style="margin-top:10px">${photos.map((P, i) => `<div class="picrow"><div class="hd">
+              <input class="inp" style="max-width:240px;font-weight:600" value="${esc(P.name)}" maxlength="24" data-pic="${i}" data-k="name" aria-label="Picture name">
+              <div class="seg"><button data-pic="${i}" data-min="30" class="${P.minutes > 30 ? '' : 'on'}">30 min</button><button data-pic="${i}" data-min="60" class="${P.minutes > 30 ? 'on' : ''}">1 hour</button></div>
+              <div class="r"><button class="btn sm pri" data-photo="${i}" ${dirty() ? 'title="Runs the version on the controller"' : ''}>${s.mode === 'photo' && s.photo === i ? 'Running' : 'Run'}</button><button class="x" data-pic-del="${i}" title="Delete">×</button></div></div>
+              ${c.groups.map((G, g) => `<div class="sl"><label title="${esc(G.name)}"><i class="sw" style="background:${GCOL[G.color % 12]}"></i><span>${esc(dispName(c, G))}</span></label>
+                <input type="range" min="0" max="100" value="${Math.round((P.lvl[g] || 0) / 10)}" data-pic="${i}" data-g="${g}"><span class="val num">${Math.round((P.lvl[g] || 0) / 10)}%</span></div>`).join('')}
+            </div>`).join('') || '<p class="note">No pictures yet.</p>'}</div></section>
         <section class="box"><div class="hd"><h2>Interface on the controller's page</h2><div class="r"><div class="seg"><button data-expert="0" class="${c.expert ? '' : 'on'}">Guided</button><button data-expert="1" class="${c.expert ? 'on' : ''}">Expert</button></div></div></div>
           <p class="note" style="margin-top:0">Expert: shape every curve point by point, put any light on any connector, name your own schedules and set limits and calibration. Guided rebuilds curves from tank type, spectrum and presets.</p></section>
         <section class="box"><div class="hd"><h2>Firmware</h2><div class="r num">${esc(o.running || s.fw)}</div></div>
@@ -1425,7 +1420,7 @@ function createStudio(root, api) {
     const ae = root.activeElement, keep = ae && ae.matches('input[type=text],input:not([type]),input[type=number],input[type=password],input[type=time],input[type=date],select');
     renderHeader();
     if (S.drag || S.sliding) return;
-    const f = { now: renderNow, schedule: renderSchedule, seasons: renderSeasons, outputs: renderOutputs, pictures: renderPictures, health: renderHealth, settings: renderSettings, setup: renderSetup }[S.tab];
+    const f = { now: renderNow, schedule: renderSchedule, seasons: renderSeasons, outputs: renderOutputs, health: renderHealth, settings: renderSettings, setup: renderSetup }[S.tab];
     if (!force && keep && S.rendered[S.tab] && root.getElementById(`p-${S.tab}`).contains(ae)) return; // don't yank a field from under the user
     f(); S.rendered[S.tab] = true;
   }

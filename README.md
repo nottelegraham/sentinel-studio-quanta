@@ -42,13 +42,12 @@ The integration adds a Quanta icon you can use anywhere Home Assistant takes an 
 
 ## The card
 - **Setup Wizard**: a step-by-step assistant: clock, tanks, which light is on which connector (with Flash to find it), a schedule for each colour (keep your curve or describe a simple day), brightness and acclimation, behavior, and Seasons. It shows every change and sends nothing until you tap Send.
-- **Now**: live level of every group, power, energy today, acclimation, master dimmer. Schedule / Manual / Picture in one control; manual sliders send straight to the controller and hold for 30 minutes or 1 hour, then the schedule resumes by itself. Today's curves with where the lights are now, and every light's level, watts, dimming voltage and status.
+- **Now**: live level of every group, power, energy today, acclimation, master dimmer. Schedule / Manual / Picture in one control, with one-tap picture presets and Save current levels to add one; manual sliders send straight to the controller and hold for 30 minutes or 1 hour, then the schedule resumes by itself. Today's curves with where the lights are now, and every light's level, watts, dimming voltage and status.
 - **Schedule**: drag-and-drop curve editor per schedule (up to 16 points, snapped to 5 minutes) plus an exact time/level table, name and colour, add or remove schedules (Expert mode), master dimmer, acclimation (start %, days, start date), and schedule checks.
 - **Seasons**: seasonal lighting (below).
 - **Lights**: connectors 1–4: what's plugged in, how many lights, Helix size, which schedule each colour uses, max %, calibration %, watts for 3rd-party gear, live status, Flash this light.
-- **Pictures**: add, rename, set levels and run time (30 min or 1 h), run or delete picture presets; save the current levels as a preset.
 - **Health**: the controller's health checks, power and energy, schedule totals, controller details and recent events.
-- **Settings**: time zone (with a one-tap match to Home Assistant's), set clock from Home Assistant, soft start, mode fade, lowest dim level, electricity price, Guided/Expert, firmware (server, automatic installs, check, install), backup download and restore, join a Wi-Fi network, erase all settings.
+- **Settings**: picture presets (add, save the current levels, rename, set levels and run time of 30 min or 1 h, run, delete), time zone (with a one-tap match to Home Assistant's), set clock from Home Assistant, soft start, mode fade, lowest dim level, electricity price, Guided/Expert, firmware (server, automatic installs, check, install), backup download and restore, join a Wi-Fi network, erase all settings.
 
 Changes to settings collect in a save bar; **Send to controller** saves the whole settings set the way the controller's own Save does. If the controller saved something else since you started (its own page, the phone app, another dashboard), the save is refused instead of overwriting it.
 
